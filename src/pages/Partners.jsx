@@ -1,9 +1,9 @@
+import { asset } from '../asset.js'
 import { useState } from 'react'
 import Modal from '../components/Modal.jsx'
 import { api, STATIC } from '../api.js'
 import Icon from '../components/Icon.jsx'
 import PartnerKey from '../components/PartnerKey.jsx'
-import KeyBox from '../components/KeyBox.jsx'
 import { PARTNER_KINDS, LOCK_GIVES, LOCK_GETS } from '../content.js'
 
 const MARK = { 'Lock Partner': 'lock', 'Master Key Partner': 'master', 'Spare Key': 'spare', Locksmith: 'locksmith' }
@@ -47,7 +47,7 @@ export default function Partners() {
             {PARTNER_KINDS.map((p, n) => (
               <article className={`pkind ${n < 2 ? 'core' : ''}`} key={p.name}>
                 <div className="pkind-top">
-                  <PartnerKey kind={MARK[p.name]} height={46} />
+                  <PartnerKey kind={MARK[p.name]} height={62} />
                   <span className="pkind-many">{p.many}</span>
                 </div>
                 <h3>{p.name}</h3>
@@ -75,7 +75,7 @@ export default function Partners() {
               </ul>
               <button className="btn btn-red arrow" onClick={() => setOpen(true)}>Become a partner</button>
             </div>
-            <KeyBox />
+            <img className="ctasplit-img" src={asset('/img/journey-box.jpg')} alt="" loading="lazy" />
           </div>
         </div>
       </section>

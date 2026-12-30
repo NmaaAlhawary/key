@@ -2,11 +2,11 @@
    Scoped to .site so the admin keeps its own look. */
 .site.light {
   --red: #987338; --red-hi: #b38c4b; --red-soft: #8a6416; --red-deep: #3a2b0c;
-  --linen: #f4efe6; --linen2: #ebe3d4; --linen3: #e2d8c5; --paper2: #fbf8f2;
-  --ink: #16140f; --ink-2: #2b2720; --soft: #6b645a; --hair: #d9cfbd;
+  --linen: #ffffff; --linen2: #f5f4f1; --linen3: #ebe9e4; --paper2: #ffffff;
+  --ink: #16140f; --ink-2: #2b2720; --soft: #6b645a; --hair: #dddad3;
   --serif: 'Fraunces', Georgia, serif;
   --stitch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M7 0l4 4-4 4-4-4z' fill='%23d9b46a'/%3E%3C/svg%3E");
-  background: var(--linen) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 0h6v1H0zM0 3h6v.5H0z' fill='%2316140f' fill-opacity='.025'/%3E%3C/svg%3E");
+  background: var(--linen);
   color: var(--ink);
 }
 .site.light .label { color: var(--soft); }
@@ -15,7 +15,6 @@
 .site.light .h2, .site.light h1, .site.light .hero2 h1 { font-family: var(--serif); font-weight: 600; letter-spacing: -.015em; }
 .site.light .h2 { color: var(--ink); font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; }
 .site.light .h2 em, .site.light h1 em { font-style: italic; color: var(--red); font-weight: 500; }
-.site.light .h2-bar::after { width: 120px; height: 8px; border-radius: 0; background: var(--stitch) center / 14px 8px repeat-x; }
 .site.light .sec { color: var(--ink); }
 .site.light .sec-tight { color: var(--ink); }
 
@@ -68,9 +67,6 @@
 .site.light .gcard, .site.light .ccard, .site.light .rcard, .site.light .kcard, .site.light .ctabox, .site.light .faq details, .site.light .give div {
   background: var(--paper2); border: 1px solid var(--hair); border-radius: 4px; color: var(--ink); position: relative;
 }
-.site.light .gcard::before, .site.light .ccard::before, .site.light .kcard::after, .site.light .ctabox::before {
-  content: ''; position: absolute; top: -5px; left: -5px; width: 10px; height: 10px; background: var(--red); transform: rotate(45deg);
-}
 .site.light .gcard p, .site.light .gcard li, .site.light .ccard p, .site.light .rcard span, .site.light .kcard p, .site.light .ctabox p, .site.light .faq details p, .site.light .give div { color: var(--soft); }
 .site.light .gcard h3, .site.light .ccard h3 { color: var(--ink); }
 .site.light .gcard .inner { background: #fff; border-color: var(--hair); color: var(--ink-2); }
@@ -89,7 +85,6 @@
 
 /* six key cards */
 .site.light .kcard { background: var(--paper2); }
-.site.light .kcard::before { background: var(--stitch) left center / 14px 8px repeat-x; height: 8px; top: 10px; left: 26px; right: 26px; opacity: .8; }
 .site.light .kcard h3 { font-family: var(--serif); font-weight: 600; color: var(--ink); }
 .site.light .kcard-num { color: rgba(22,20,15,.05); font-family: var(--serif); }
 .site.light .kcard:hover .kcard-num { color: rgba(217,180,106,.12); }
@@ -104,17 +99,10 @@
 
 /* how-it-works: stitched timeline instead of colour rows */
 .site.light .row, .site.light .row.redbg { background: none; color: var(--ink) !important; padding: 0; }
-.site.light .row .row-in { padding: 40px 0 40px 64px; position: relative; }
-.site.light .row .row-in::before { content: ''; position: absolute; left: 22px; top: 0; bottom: 0; width: 2px; background: repeating-linear-gradient(180deg, var(--red) 0 8px, transparent 8px 16px); }
-.site.light .row .row-in::after { content: ''; position: absolute; left: 15px; top: 54px; width: 16px; height: 16px; background: var(--red); transform: rotate(45deg); box-shadow: 0 0 0 6px var(--linen); }
 .site.light .row-n { background: var(--ink); color: var(--linen); font-family: var(--serif); }
 .site.light .row h3 { font-family: var(--serif); font-weight: 600; }
 .site.light .row p, .site.light .row ul { color: var(--ink-2); }
 .site.light .row .when, .site.light .row:not(.redbg) .when { color: var(--red); }
-.site.light .row-media { border-radius: 4px; border: 1px solid var(--hair); background: #fff; padding: 10px; aspect-ratio: auto; }
-.site.light .row-media img { aspect-ratio: 16 / 10; border-radius: 2px; }
-.site.light .row-media.art, .site.light .row.redbg .row-media.art { background: var(--ink); min-height: 280px; }
-@media (max-width: 860px) { .site.light .row .row-in { padding-left: 46px; } .site.light .row .row-in::before { left: 12px; } .site.light .row .row-in::after { left: 5px; } }
 
 /* red dates card */
 .site.light .datecard { border-radius: 4px; border: 1px solid var(--hair); }
@@ -154,7 +142,6 @@
 /* forms: light pop-up, contact and application on linen */
 .site.light .pop-bg { background: rgba(22,20,15,.45); }
 .site.light .pop { background: var(--paper2); color: var(--ink); border: 1px solid var(--hair); border-top: 0; box-shadow: 0 40px 80px -30px rgba(22,20,15,.5); }
-.site.light .pop::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--stitch) center / 14px 8px repeat-x; }
 .site.light .pop h2 { font-family: var(--serif); font-weight: 600; }
 .site.light .pop-x { color: var(--ink); border-color: var(--hair); }
 .site.light .pop .field > span, .site.light .dform .field > span { color: var(--ink); }
@@ -275,7 +262,6 @@
 .sec.center .h2:not(.h2-bar)::after { content: ''; display: block; width: 126px; height: 8px; margin: 18px auto 0; background: var(--stitch) center / 14px 8px repeat-x; }
 .jcard-img, .row-media { position: relative; }
 .img-credit { position: absolute; right: 8px; bottom: 6px; font-size: 10px; color: rgba(255,255,255,.85); text-shadow: 0 1px 3px rgba(0,0,0,.8); pointer-events: none; }
-.site.light .row-media .img-credit { right: 16px; bottom: 14px; }
 
 /* Golden key: brighter gold on dark, deeper gold on linen so it keeps contrast */
 .site { --gold: #d9b46a; }

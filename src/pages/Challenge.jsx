@@ -1,6 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
 import Icon from '../components/Icon.jsx'
-import StitchKey from '../components/StitchKey.jsx'
 import NotFound from './NotFound.jsx'
 import { asset } from '../asset.js'
 import KeyProblem from './KeyProblem.jsx'
@@ -72,7 +71,7 @@ export default function Challenge() {
             <ol className="chal-keys">
               {KEYS.map((k, n) => (
                 <li key={k.n}>
-                  <StitchKey teeth={n + 1} size={88} animate={false} />
+                  <span className="chal-n">{n + 1}</span>
                   <div><b>{k.name}</b><small>{k.week}</small><p>{k.challenge}</p></div>
                 </li>
               ))}
