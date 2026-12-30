@@ -25,7 +25,7 @@ export default function Footer() {
           ))}
         </div>
         <div className="foot-end">
-          <Link to="/" aria-label="KEYS home"><Logo height={18} color="#fff" small /></Link>
+          <Link to="/" aria-label="KEYS home"><Logo height={18} color="#fff" mark={false} /></Link>
           <span>Applications {s.call_dates}</span>
           <span>© {new Date().getFullYear()} KEYS, Amman</span>
         </div>

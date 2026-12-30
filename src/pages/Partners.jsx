@@ -1,10 +1,9 @@
-import { asset } from '../asset.js'
 import { useState } from 'react'
 import Modal from '../components/Modal.jsx'
 import { api, STATIC } from '../api.js'
-import Icon from '../components/Icon.jsx'
+import PageHero from '../components/PageHero.jsx'
 import PartnerKey from '../components/PartnerKey.jsx'
-import { PARTNER_KINDS, LOCK_GIVES, LOCK_GETS } from '../content.js'
+import { PARTNER_KINDS, LOCK_GIVES } from '../content.js'
 
 const MARK = { 'Lock Partner': 'lock', 'Master Key Partner': 'master', 'Spare Key': 'spare', Locksmith: 'locksmith' }
 
@@ -23,60 +22,43 @@ export default function Partners() {
   }
   return (
     <>
-      <section className="sec center" style={{ paddingTop: 150 }}>
-        <div className="pattern-corner" />
+      <PageHero img="/img/glass-box-wide.jpg" pos="76% 50%" title={<>Put a real problem<br />in the box</>} text="Five students from five schools spend eight weeks earning the keys to open it, then pitch their answer to you on Vault night.">
+        <button className="btn btn-gold hero-btn" onClick={() => setOpen(true)}>Become a partner</button>
+      </PageHero>
+
+      <section className="sec">
         <div className="wrap">
-          <h1 className="h2">Interested in partnering<br />with KEYS?</h1>
-          <p className="lead">One real problem, a few hours of your team's time, and a seat at the Vault. Five students from five schools spend eight weeks trying to open your door.</p>
-          <button className="btn btn-red arrow" style={{ marginTop: 26 }} onClick={() => setOpen(true)}>Get in touch</button>
-          <div className="gcards" style={{ textAlign: 'left', marginTop: 56 }}>
-            <div className="gcard"><h3><span className="chip-ic"><Icon name="spark" size={34} /></span>Why partner with KEYS?</h3>
-              <ul>{LOCK_GETS.map(x => <li key={x}>{x}</li>)}</ul></div>
-            <div className="gcard"><h3><span className="chip-ic"><Icon name="clock" size={34} /></span>How it works</h3>
-              <p>About four to six hours across the whole season. Training happens in our controlled spaces, never your building, beyond one supervised Door Visit.</p>
-              <ul style={{ marginTop: 10 }}>{LOCK_GIVES.map(([n, t]) => <li key={t}><b className="hi">{n}</b> · {t}</li>)}</ul></div>
-          </div>
+          <h2 className="h2">Four to six hours of your team's time</h2>
+          <p className="lead">Training happens in our own supervised spaces, not in your building.</p>
+          <dl className="x-hours">{LOCK_GIVES.map(([n, t]) => <div key={t}><dt>{n}</dt><dd>{t}</dd></div>)}</dl>
         </div>
       </section>
 
-      <section className="sec glow-sec center">
+      <section className="sec x-tint">
         <div className="wrap">
-          <h2 className="h2">Four kinds of partner</h2>
-          <p className="lead">Two carry the season: a Lock Partner for every team, and one Master Key Partner for Vault night.</p>
-          <div className="pkinds">
-            {PARTNER_KINDS.map((p, n) => (
-              <article className={`pkind ${n < 2 ? 'core' : ''}`} key={p.name}>
-                <div className="pkind-top">
-                  <PartnerKey kind={MARK[p.name]} height={62} />
-                  <span className="pkind-many">{p.many}</span>
-                </div>
-                <h3>{p.name}</h3>
-                <p className="pkind-who">{p.who}</p>
-                <div className="pkind-row"><span className="pkind-k">Gives</span><p>{p.gives}</p></div>
-                <div className="pkind-row"><span className="pkind-k">Gets</span><p>{p.gets}</p></div>
-                {n < 2 && <div className="pkind-flag">Carries the season</div>}
+          <h2 className="h2">Four ways to join</h2>
+          <div className="x-kinds">
+            {PARTNER_KINDS.map(p => (
+              <article key={p.name}>
+                <PartnerKey kind={MARK[p.name]} height={58} />
+                <div><h3>{p.name}</h3><p>{p.who}</p><small>{p.many}</small></div>
+                <div><b>You give</b><p>{p.gives}</p></div>
+                <div><b>You get</b><p>{p.gets}</p></div>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="sec glow-sec center" id="enquire">
+      <section className="sec x-black">
         <div className="wrap">
-          <div className="ctabox ctasplit">
-            <div className="ctasplit-text">
-              <div className="label red">Bring a problem</div>
-              <h2>Ready to bring your challenge to life?</h2>
-              <p>Put one real problem in a locked box. Five students spend eight weeks earning the keys to open it, and pitch their answer to you on Vault night.</p>
-              <ul className="ctasplit-steps">
-                <li><b>1</b>Tell us a little about you</li>
-                <li><b>2</b>Get the partner pack and a time to meet</li>
-                <li><b>3</b>Write the problem card together</li>
-              </ul>
-              <button className="btn btn-red arrow" onClick={() => setOpen(true)}>Become a partner</button>
-            </div>
-            <img className="ctasplit-img" src={asset('/img/journey-box.jpg')} alt="" loading="lazy" />
-          </div>
+          <h2 className="h2">What happens next</h2>
+          <ol className="x-path three">
+            <li><b>1</b><span>Tell us a little about you</span></li>
+            <li><b>2</b><span>Get the partner pack and a time to meet</span></li>
+            <li><b>3</b><span>Write the problem card together</span></li>
+          </ol>
+          <button className="btn btn-gold" onClick={() => setOpen(true)}>Get in touch</button>
         </div>
       </section>
 

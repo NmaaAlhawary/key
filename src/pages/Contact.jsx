@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { api, STATIC } from '../api.js'
+import { asset } from '../asset.js'
 
 const EMPTY = { contact_name: '', email: '', phone: '', role: 'Parent', message: '', website: '' }
 
@@ -15,10 +16,13 @@ export default function Contact() {
     } catch (x) { setState({ err: x.message }) }
   }
   return (
-    <section className="sec glow-sec" style={{ paddingTop: 150, minHeight: '85vh' }}>
-      <div className="wrap" style={{ maxWidth: 760 }}>
-        <div className="center"><h1 className="h2 h2-bar">Contact us</h1><p className="lead">Questions about the season, the application or safeguarding? Write to us and we will reply by email.</p></div>
-        <div className="dform" style={{ marginTop: 30 }}>
+    <section className="x-contact">
+      <div className="x-contact-pic">
+        <img src={asset('/img/key-wall.jpg')} alt="" />
+        <div><h1>Talk to us</h1><p>About the season, the application or safeguarding. We reply by email.</p></div>
+      </div>
+      <div className="x-contact-form">
+        <div className="dform">
           {STATIC ? <div className="static-note"><b>Coming 1 March 2027.</b> The contact form goes live with the open call. Most answers are already in the FAQ.</div> : state.ok ? <div className="alert alert-ok" style={{ margin: 0 }}>Thank you. We will reply soon.</div> : (
             <form onSubmit={send}>
               {state.err && <div className="alert alert-bad">{state.err}</div>}
@@ -30,7 +34,7 @@ export default function Contact() {
                 <label className="field"><span>Phone</span><input type="tel" {...bind('phone')} /></label>
               </div>
               <label className="field" style={{ marginTop: 18 }}><span>Message <span className="req">*</span></span><textarea required rows={5} {...bind('message')} /></label>
-              <button className="btn btn-red" disabled={state.busy}>{state.busy ? 'Sending…' : 'Send message'}</button>
+              <button className="btn btn-gold" disabled={state.busy}>{state.busy ? 'Sending…' : 'Send message'}</button>
             </form>
           )}
         </div>

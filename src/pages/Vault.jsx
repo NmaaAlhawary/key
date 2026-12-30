@@ -5,7 +5,7 @@ import Clip from '../components/Clip.jsx'
 import { asset } from '../asset.js'
 import { VAULT_STEPS, VAULT_INSIDE, MOMENTS } from '../content.js'
 
-const STEP_IMG = ['/img/keys-box-open.jpg', '/img/stage.jpg', '/img/two-keys.jpg', '/img/journey-vault.jpg']
+const STEP_IMG = ['/img/six-golden-keys.jpg', '/img/stage.jpg', '/img/two-keys.jpg', '/img/journey-vault.jpg']
 
 export default function Vault() {
   return (
@@ -32,13 +32,13 @@ export default function Vault() {
         <div className="wrap">
           <h2 className="h2">What is inside the vault</h2>
           <div className="gcards four">{VAULT_INSIDE.map((x, i) => <div className="gcard" key={x}><h3><span className="chip-ic"><Icon name={['door', 'coin', 'spark', 'key'][i]} size={34} /></span></h3><p className="hi" style={{ fontWeight: 600 }}>{x}</p></div>)}</div>
-          <p className="lead">3 keys open the vault, so at most two of the four teams can open it. Every member of every team still takes home a golden key.</p>
+          <p className="lead">3 keys open the vault, so at most two of the four teams can open it.</p>
         </div>
       </section>
       <section className="sec center">
         <div className="wrap">
           <h2 className="h2">Built to be remembered</h2>
-          <div className="gcards three">{MOMENTS.map(m => <div className="gcard" key={m.title}><h3>{m.title}</h3><p>{m.text}</p></div>)}</div>
+          <div className="gcards x-pair">{MOMENTS.map(m => <div className="gcard" key={m.title}><h3>{m.title}</h3><p>{m.text}</p></div>)}</div>
           <Link to="/apply" className="btn btn-red arrow" style={{ marginTop: 36 }}>Apply for season one</Link>
         </div>
       </section>
