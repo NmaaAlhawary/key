@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
-import PageHero from '../components/PageHero.jsx'
+import KeyHero from '../components/KeyHero.jsx'
 import Icon from '../components/Icon.jsx'
 import StitchKey from '../components/StitchKey.jsx'
 import { HOW_ROWS, KEYS } from '../content.js'
 import { ROLES } from '../shared/rules.js'
+import Clip from '../components/Clip.jsx'
 import { asset } from '../asset.js'
 import { useSettings } from '../useSettings.js'
 
@@ -13,7 +14,7 @@ export default function HowItWorks() {
   const s = useSettings()
   return (
     <>
-      <PageHero img="/img/key-tag.jpg" title="How KEYS works" />
+      <KeyHero title="How KEYS works" text="Seven stages, from a 15-minute form to a vault that opens on stage." facts={[['Season', 'Eight weeks'], ['Teams', 'Five students, five schools'], ['Sessions', 'Twice a week, 2 h 30 min'], ['Vault night', 'Late May 2027']]} />
       <section className="sec">
         <div className="wrap">
           <div className="split">
@@ -36,11 +37,11 @@ export default function HowItWorks() {
         <section key={r.title} className={`row ${i % 2 === 0 ? 'redbg' : 'flip'}`} style={{ color: '#fff' }}>
           <div className="wrap row-in">
             <div className={`row-media ${r.img ? '' : 'art'}`}>
-              {r.img ? <><img src={asset(r.img)} alt="" loading="lazy" />{r.credit && <small className="img-credit">{r.credit}</small>}</>
+              {r.film ? <Clip film={r.film} poster={r.img} /> : r.img ? <><img src={asset(r.img)} alt="" loading="lazy" />{r.credit && <small className="img-credit">{r.credit}</small>}</>
                 : r.art === 'keys' ? (
                   <div className="art-keys">{[1, 2, 3, 4, 5, 6].map(n => <div key={n}><span>0{n}</span><StitchKey teeth={n} size={170} dim="rgba(255,255,255,.1)" className="on-dark" /></div>)}</div>
                 ) : r.art === 'roles' ? (
-                  <div className="art-roles">{ROLES.map(x => <div key={x.key}><span className="art-av"><Icon name={x.ic} size={30} /></span><b>{x.label}</b></div>)}</div>
+                  <div className="roles5">{ROLES.map(x => <div key={x.key}><img src={asset(`/img/role-${x.key}.jpg`)} alt="" loading="lazy" /><b>{x.label}</b></div>)}</div>
                 ) : <span className="art-ring"><Icon name={r.icon} size={84} color="#fff" /></span>}
             </div>
             <div>
@@ -67,8 +68,7 @@ export default function HowItWorks() {
                 </div>
                 <h3>{k.name}</h3>
                 <p>{k.text}</p>
-                <div className="challenge"><b>CHALLENGE</b>{k.challenge}</div>
-                <div className="kcard-key"><StitchKey teeth={i + 1} size={300} /></div>
+                <div className="challenge"><b>Challenge</b>{k.challenge}</div>
               </article>
             ))}
           </div>

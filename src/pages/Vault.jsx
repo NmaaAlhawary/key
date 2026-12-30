@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom'
-import StitchKey from '../components/StitchKey.jsx'
 import PageHero from '../components/PageHero.jsx'
 import Icon from '../components/Icon.jsx'
+import Clip from '../components/Clip.jsx'
+import { asset } from '../asset.js'
 import { VAULT_STEPS, VAULT_INSIDE, MOMENTS } from '../content.js'
+
+const STEP_IMG = ['/img/keys-box-open.jpg', '/img/stage.jpg', '/img/two-keys.jpg', '/img/journey-vault.jpg']
 
 export default function Vault() {
   return (
@@ -20,15 +23,14 @@ export default function Vault() {
       {VAULT_STEPS.map((v, i) => (
         <section key={v.title} className={`row ${i % 2 === 0 ? 'redbg' : 'flip'}`} style={{ color: '#fff' }}>
           <div className="wrap row-in">
-            <div className="row-media art"><span className="art-ring"><Icon name={['people', 'mic', 'key', 'vault'][i]} size={84} color="#fff" /></span></div>
+            <div className="row-media">{i === 3 ? <Clip film="/film/vault-night.mp4" poster={STEP_IMG[3]} /> : <img src={asset(STEP_IMG[i])} alt="" loading="lazy" />}</div>
             <div><div className="row-h"><span className="row-n">{i + 1}</span><h3>{v.title}</h3></div><p>{v.text}</p></div>
           </div>
         </section>
       ))}
       <section className="sec glow-sec center">
         <div className="wrap">
-          <StitchKey teeth={6} size={340} className="key-center" />
-          <h2 className="h2" style={{ marginTop: 28 }}>What is inside the vault</h2>
+          <h2 className="h2">What is inside the vault</h2>
           <div className="gcards four">{VAULT_INSIDE.map((x, i) => <div className="gcard" key={x}><h3><span className="chip-ic"><Icon name={['door', 'coin', 'spark', 'key'][i]} size={34} /></span></h3><p className="hi" style={{ fontWeight: 600 }}>{x}</p></div>)}</div>
           <p className="lead">3 keys open the vault, so at most two of the four teams can open it. Every member of every team still takes home a golden key.</p>
         </div>

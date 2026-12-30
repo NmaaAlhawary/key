@@ -1,7 +1,7 @@
+import { asset } from '../asset.js'
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero.jsx'
 import Icon from '../components/Icon.jsx'
-import KeyBox from '../components/KeyBox.jsx'
 import { CHALLENGES, TRACKS } from '../shared/rules.js'
 import { PICK } from '../content.js'
 import { useSettings } from '../useSettings.js'
@@ -96,7 +96,7 @@ export default function Application() {
               </ul>
               <Link to="/apply" className="btn btn-red arrow">{s.apps_open ? 'Start my application' : 'Get notified'}</Link>
             </div>
-            <KeyBox />
+            <img className="ctasplit-img" src={asset('/img/hands.jpg')} alt="" loading="lazy" />
           </div>
         </div>
       </section>

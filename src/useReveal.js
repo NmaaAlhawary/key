@@ -4,8 +4,9 @@ import { useLocation } from 'react-router-dom'
 // Adds a scroll-in reveal to common blocks on every page, staggered within each group.
 const SEL = [
   '.sec .h2', '.lead', '.split > *', '.tiles > *', '.jcard', '.gcard', '.kcard', '.ccard', '.rcard', '.ctabox',
-  '.datecard', '.row-media', '.row-in > div:not(.row-media)', '.band-in', '.org .wrap > *', '.faq details',
+  '.datecard', '.row-media', '.row-in > div:not(.row-media)', '.band-in', '.expect > *', '.org .wrap > *', '.faq details',
   '.ptable', '.give > div', '.blade', '.postcards .postcard', '.free', '.stats > div', '.apply-side', '.apply-card', '.dform', '.subhead', '.rhythm', '.rhythm2', '.jfoot',
+  '.h-say h2', '.h-say-b > *', '.h-way .h2', '.h-vault-in > *', '.h-get-in dl > div', '.h-get-in .h2', '.h-safe > div > *',
 ].join(',')
 
 export function useReveal() {

@@ -10,7 +10,7 @@ import { CHALLENGES, TRACKS, ROLES, THEMES, ageOn, MIN_AGE, MAX_AGE } from '../s
 const MAX_FILES = 5, MAX_MB = 25
 const DRAFT = 'keys-apply-draft'
 const STEPS = ['About you', 'Interests', 'Show us', 'Challenge', 'Parent', 'Review']
-const STEP_HINTS = ['Name, age, school', 'What you enjoy', 'Something you fixed', 'One tech idea', 'Consent and contact', 'Check and send']
+const STEP_HINTS = ['Name, age, school', 'What you enjoy', 'Something you fixed', 'Problem and track', 'Consent and contact', 'Check and send']
 const INTERESTS = ['Robotics', 'Coding', 'AI', 'Design', 'Building things', 'Business', 'Storytelling', 'Research', 'Drawing', 'Video']
 const HEARD = ['School', 'Instagram', 'Parent group', 'A friend', 'NGO partner', 'University event', 'Other']
 const EMPTY = {
