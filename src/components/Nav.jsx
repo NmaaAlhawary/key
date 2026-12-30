@@ -14,7 +14,7 @@ export const LINKS = [
 ]
 
 // Pages that open on a dark picture: the bar sits on it, clear, until you scroll.
-const ON_PHOTO = ['/', '/how-it-works', '/application', '/vault', '/parents']
+const ON_PHOTO = ['/', '/how-it-works', '/application', '/vault', '/parents', '/partners']
 
 export default function Nav({ light, onToggle }) {
   const [solid, setSolid] = useState(false)

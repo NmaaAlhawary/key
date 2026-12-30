@@ -5,7 +5,9 @@ import App from './App.jsx'
 import './styles.css'
 import './linen.css'
 import './polish.css'
+import './app.css'
 import './mobile.css'
+import './phone.css'
 
 // index.html writes the KEYS title first; keep it long enough to finish, then lift it.
 setTimeout(() => {

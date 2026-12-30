@@ -1,6 +1,7 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import Nav from './components/Nav.jsx'
+import AppShell from './components/AppShell.jsx'
 import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
 import Apply from './pages/Apply.jsx'
@@ -37,7 +38,8 @@ export default function App() {
     <div className={`site ${light ? 'light' : ''}`}>
       <ScrollTop />
       <Nav light={light} onToggle={toggle} />
-      <main>
+      <AppShell light={light} onToggle={toggle} />
+      <main key={pathname}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/how-it-works" element={<HowItWorks />} />

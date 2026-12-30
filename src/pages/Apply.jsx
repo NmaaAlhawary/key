@@ -10,7 +10,7 @@ import { CHALLENGES, TRACKS, ROLES, THEMES, ageOn, MIN_AGE, MAX_AGE } from '../s
 const MAX_FILES = 5, MAX_MB = 25
 const DRAFT = 'keys-apply-draft'
 const STEPS = ['About you', 'Interests', 'Show us', 'Challenge', 'Parent', 'Review']
-const STEP_HINTS = ['Name, age, school', 'What you enjoy', 'Something you fixed', 'Problem and track', 'Consent and contact', 'Check and send']
+const STEP_HINTS = ['Name, age, school', 'What you enjoy', 'Something you fixed', 'Problem and track', 'A parent fills this in', 'Check and send']
 const INTERESTS = ['Robotics', 'Coding', 'AI', 'Design', 'Building things', 'Business', 'Storytelling', 'Research', 'Drawing', 'Video']
 const HEARD = ['School', 'Instagram', 'Parent group', 'A friend', 'NGO partner', 'University event', 'Other']
 const EMPTY = {
@@ -114,15 +114,18 @@ export default function Apply() {
   return (
     <>
       <section className="apply-page" ref={top}>
-      <div className="wrap apply-head">
-        <div className="label">{s.season_label} · Applications {s.call_dates}</div>
-        <h1>Apply to KEYS</h1>
-        <p>About 15 minutes, filled in with a parent. No grades, no experience, no coding needed.</p>
+      <div className={`wrap apply-head ${step || done ? 'later' : ''}`}>
+        <div>
+          <h1>Apply to KEYS</h1>
+          <p>About 15 minutes, filled in with a parent. No grades, no experience, no coding needed.</p>
+        </div>
+        <div className="apply-key">
+          <StitchKey teeth={done ? 6 : step} size={470} className="on-dark" />
+          <p>{done ? 'Your key is complete.' : 'Your key grows one tooth with every step.'}</p>
+        </div>
       </div>
       <div className="wrap apply-grid">
         <aside className="apply-side">
-          <div className="side-key"><StitchKey teeth={done ? 6 : step} dim="rgba(255,255,255,.14)" size={230} className="on-dark" /></div>
-          <p className="side-cap">{done ? 'All six steps done. Your key is complete.' : `Step ${step + 1} of 6 · one tooth for every step you finish`}</p>
           <ol className="side-steps">
             {STEPS.map((t, i) => {
               const st = done || i < step ? 'done' : i === step ? 'on' : ''
@@ -136,13 +139,8 @@ export default function Apply() {
               )
             })}
           </ol>
-          <div className="side-info">
-            <div><Icon name="clock" size={20} />About 15 minutes</div>
-            <div><Icon name="shield" size={20} />Saved on this device until you send</div>
-            <div><Icon name="people" size={20} />A parent fills in step 5</div>
-          </div>
         </aside>
-        <div className="card apply-card">
+        <div className="card apply-card form-sec">
           {!s.apps_open && !done ? <Notify dates={s.call_dates} /> : done ? (
             <div className="success">
               <img src={asset("/img/key-small-ink.svg")} alt="" style={{ height: 110, margin: "0 auto" }} />
@@ -157,7 +155,7 @@ export default function Apply() {
             </div>
           ) : (
             <>
-              <div className="mobile-step label">Step {step + 1} of 6 · {STEPS[step]}</div>
+              <div className="mobile-step label"><i aria-hidden="true">{STEPS.map((t, i) => <u key={t} className={i <= step ? 'full' : ''} />)}</i>Step {step + 1} of 6 · {STEPS[step]}</div>
               <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" {...bind('website')} />
 
               {step === 0 && <>
@@ -270,7 +268,7 @@ export default function Apply() {
 
               {step === 5 && <>
                 <h2 className="form-title">Check and send</h2>
-                <p className="form-sub">Look it over. Tap a step above to change anything.</p>
+                <p className="form-sub">Look it over. Go back to any step to change it.</p>
                 {serverErr && <div className="alert alert-bad">{serverErr}</div>}
                 <div className="review">
                   <h4>Student</h4>
@@ -304,10 +302,10 @@ export default function Apply() {
               <div className="form-nav">
                 {step > 0 ? <button className="btn btn-ghost" onClick={() => go(step - 1)}>← Back</button> : <span />}
                 {step < 5
-                  ? <button className="btn btn-ink arrow" onClick={next}>Next</button>
-                  : <button className="btn btn-ink" onClick={submit} disabled={busy}>{busy ? 'Sending…' : 'Send my application'}</button>}
+                  ? <button className="btn btn-gold" onClick={next}>Next</button>
+                  : <button className="btn btn-gold" onClick={submit} disabled={busy}>{busy ? 'Sending…' : 'Send my application'}</button>}
               </div>
-              <p className="label" style={{ marginTop: 16, textAlign: 'center' }}>Your answers are saved on this device until you send them{files.length ? ' (the files are not, so keep this tab open)' : ''}.</p>
+              <p className="apply-saved">Your answers are saved on this device until you send them{files.length ? ' (the files are not, so keep this tab open)' : ''}.</p>
             </>
           )}
         </div>

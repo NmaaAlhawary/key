@@ -13,13 +13,13 @@ import { api } from '../api.js'
 const SLIDES = [
   { img: '/img/petra.jpg', pos: 'center 40%', credit: 'Al-Khazneh, Petra · Photo: Brian Jeffery Beggerly, CC BY 2.0' },
   { img: '/img/amman.jpg', pos: 'center 55%', credit: 'Amman · Photo: Bernard Gagnon, CC BY-SA 4.0' },
-  { img: '/img/key-tag.jpg', pos: 'center 35%' },
-  { img: '/img/stage.jpg', pos: 'center 45%' },
+  { img: '/img/hero-stitched-key.jpg', pos: '100% 60%' },
+  { img: '/img/hero-doors.jpg', pos: '62% 50%' },
 ]
 
 const JOURNEY = [
-  { title: 'Apply', sub: 'Open call', img: '/img/journey-apply.jpg', text: 'Ages 13 to 16, any school in Amman. A 15-minute form, no grades asked. Then a fun Key Trial.' },
-  { title: 'The Locked Box', sub: 'Week 0 · Handover', img: '/img/journey-box.jpg', text: 'A real company hands your team of five a sealed box with a real problem inside.' },
+  { title: 'Apply', sub: 'Open call', img: '/img/apply-online.jpg', text: 'Ages 13 to 16, any school in Amman. A 15-minute online form, no grades asked. Then a fun Key Trial.' },
+  { title: 'The Locked Box', sub: 'Week 0 · Handover', img: '/img/glass-box.jpg', text: 'A real company hands your team of five a sealed box with a real problem inside.' },
   { title: 'Six Keys', sub: 'Weeks 1 to 7 · Training', img: '/img/six-keys3d.jpg', text: 'Train in robotics, AI and business. Pass each stage\'s challenge to earn its key.' },
   { title: 'The Vault', sub: 'Week 8 · Pitch night', film: '/film/vault-night.mp4', img: '/img/journey-vault.jpg', text: 'Pitch to the leaders who hold the keys. Three golden keys open the vault on stage.' },
 ]
@@ -144,15 +144,6 @@ export default function Home() {
               ['Your keys', 'Real metal keys with an NFC chip. Tap one to open your team\'s project page.'],
             ].map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
           </dl>
-        </div>
-      </section>
-
-      <section className="h-safe">
-        <img src={asset('/img/hands.jpg')} alt="" loading="lazy" />
-        <div>
-          <h2 className="h2">Safe rooms. Real doors.</h2>
-          <p>Training happens in safe, supervised spaces in Amman, after school. Vetted adults, two-adult rule, female staff always present, and photos only with consent.</p>
-          <Link to="/parents" className="btn btn-line">For parents</Link>
         </div>
       </section>
 

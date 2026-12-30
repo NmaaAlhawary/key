@@ -8,7 +8,7 @@ export default function Parents() {
   const s = useSettings()
   return (
     <>
-      <PageHero img="/img/hands.jpg" title={<>Parents' trust<br />comes first</>} text="Safe rooms we control, vetted adults, and one short, supervised Door Visit. No overnight stays." />
+      <PageHero img="/img/open-door.jpg" title={<>Parents' trust<br />comes first</>} text="What a seat costs, what we ask of you, and how we keep your child safe." />
       <section className="sec">
         <div className="wrap split">
           <div className="free">

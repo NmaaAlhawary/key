@@ -23,9 +23,19 @@ export default function PartnerBand({ partners }) {
   // enough marks to fill the row, however few partners there are
   const row = n ? Array.from({ length: Math.ceil(6 / n) * n }, (_, i) => partners[i % n]) : SEATS
   return (
-    <section className="h-back">
+    <section className="h-back h-one">
       <img className="h-back-bg" src={asset('/img/vault-macro.jpg')} alt="" loading="lazy" />
       <div className="wrap">
+        <div className="h-back-t">
+          <h2 className="h2">Safe rooms.<br />Real doors.</h2>
+          <p>Training happens in safe, supervised spaces in Amman, after school. Vetted adults, two-adult rule, female staff always present, and photos only with consent.</p>
+          <Link to="/parents" className="btn btn-line">For parents</Link>
+        </div>
+        <div className="h-back-t">
+          <h2 className="h2">Who backs<br />the season</h2>
+          <p>{n ? 'The companies and organisations that put real problems, and real keys, in students\' hands.' : 'Seats are open for season one. Bring one real problem, and five students will spend eight weeks earning the keys to open it.'}</p>
+          <Link to="/partners" className="btn btn-line">Become a partner</Link>
+        </div>
         <div className="h-logos">
           <div style={{ '--t': `${row.length * 5}s` }}>
             {[0, 1].map(c => (
@@ -34,11 +44,6 @@ export default function PartnerBand({ partners }) {
               </ul>
             ))}
           </div>
-        </div>
-        <div className="h-back-t">
-          <h2 className="h2">Who backs the season</h2>
-          <p>{n ? 'The companies and organisations that put real problems, and real keys, in students\' hands.' : 'Seats are open for season one. Bring one real problem, and five students will spend eight weeks earning the keys to open it.'}</p>
-          <Link to="/partners" className="btn btn-line">Become a partner</Link>
         </div>
       </div>
     </section>
