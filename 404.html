@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="KEYS: an eight-week innovation season in Amman. Real companies hand student teams a real problem. Six keys. One Vault." />
+    <link rel="icon" type="image/svg+xml" href="/key/favicon.svg?v=gold2" />
+    <link rel="manifest" href="/key/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/key/img/app-180.png" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="KEYS" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Fraunces:opsz,wght@9..144,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <title>KEYS · Eight weeks. Six keys. One Vault.</title>
+    <style>
+      /* Opening title. Only transform and opacity move here: those keep running smoothly while the site's code loads. */
+      #boot { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; overflow: hidden; background: #000; transition: opacity .55s ease .2s, visibility 0s .8s; animation: boot-gone .6s 9s forwards; }
+      #boot.off { opacity: 0; visibility: hidden; pointer-events: none; }
+      #boot .w { position: relative; width: min(58vw, 480px); aspect-ratio: 348 / 108; }
+      #boot .l { position: absolute; inset: 0; overflow: hidden; will-change: transform; transition: transform .75s cubic-bezier(.6,0,.2,1); }
+      #boot.off .l { transform: translateX(var(--x)); }
+      #boot .l div { position: absolute; inset: 0; will-change: transform; animation: boot-rise 1s cubic-bezier(.16,.84,.24,1) calc(.1s + var(--d)) both; }
+      #boot svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-width: 6.2; }
+      #boot .au { stroke: #d9b46a; }
+      #boot .wh { stroke: #fff; will-change: opacity; animation: boot-white .7s ease calc(.75s + var(--d)) both; }
+      @keyframes boot-rise { from { transform: translateY(104%); } }
+      @keyframes boot-white { from { opacity: 0; } }
+      @keyframes boot-gone { to { opacity: 0; visibility: hidden; } }
+      @media (max-width: 600px) { #boot .w { width: 66vw; } }
+      @media (prefers-reduced-motion: reduce) { #boot .l div, #boot .wh { animation: none; } #boot.off .l { transform: none; } }
+    </style>
+    <script type="module" crossorigin src="/key/assets/index-Base1LYD.js"></script>
+    <link rel="stylesheet" crossorigin href="/key/assets/index-CUbDo4UO.css">
+  </head>
+  <body>
+    <div id="boot" role="img" aria-label="KEYS">
+      <div class="w" aria-hidden="true">
+        <div class="l" style="--x:-31%;--d:0s"><div><svg class="au" viewBox="-4 -4 348 108"><path d="M3 0V100M70 0 3 66M28 41 76 100" /></svg><svg class="wh" viewBox="-4 -4 348 108"><path d="M3 0V100M70 0 3 66M28 41 76 100" /></svg></div></div>
+        <div class="l" style="--x:-12%;--d:0.11s"><div><svg class="au" viewBox="-4 -4 348 108"><path d="M158 97H100V3H156M100 50H150" /></svg><svg class="wh" viewBox="-4 -4 348 108"><path d="M158 97H100V3H156M100 50H150" /></svg></div></div>
+        <div class="l" style="--x:12%;--d:0.22s"><div><svg class="au" viewBox="-4 -4 348 108"><path d="M174 0 213 54V100M252 0 213 54" /></svg><svg class="wh" viewBox="-4 -4 348 108"><path d="M174 0 213 54V100M252 0 213 54" /></svg></div></div>
+        <div class="l" style="--x:31%;--d:0.33s"><div><svg class="au" viewBox="-4 -4 348 108"><path d="M335 17C327 7 314 3 299 3C279 3 266 11 266 26C266 43 282 47 300 50C320 53 336 58 336 74C336 90 320 97 300 97C282 97 268 92 260 81" /></svg><svg class="wh" viewBox="-4 -4 348 108"><path d="M335 17C327 7 314 3 299 3C279 3 266 11 266 26C266 43 282 47 300 50C320 53 336 58 336 74C336 90 320 97 300 97C282 97 268 92 260 81" /></svg></div></div>
+      </div>
+    </div>
+    <div id="root"></div>
+  </body>
+</html>
